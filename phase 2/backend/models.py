@@ -1,0 +1,45 @@
+"""
+SQLModel database models for the Todo API.
+
+This module defines the database schema using SQLModel.
+"""
+
+from sqlmodel import SQLModel, Field
+from datetime import datetime
+from typing import Optional
+
+
+class Task(SQLModel, table=True):
+    """
+    Task model representing a todo item in the database.
+    
+    Attributes:
+        id: Auto-generated primary key
+        user_id: Foreign key to users table (managed by Better Auth)
+        title: Task title (required, max 200 chars)
+        description: Task description (optional)
+        completed: Completion status (default: False)
+        created_at: Creation timestamp (auto-set)
+        updated_at: Last update timestamp (auto-managed)
+    """
+    __tablename__ = "tasks"
+    
+    id: Optional[int] = Field(default=None, primary_key=True)
+    user_id: str
+    title: str
+    description: str = ""
+    completed: bool = False
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+
+class TaskCreate(SQLModel):
+    """Schema for creating a new task."""
+    title: str
+    description: str = ""
+
+
+class TaskUpdate(SQLModel):
+    """Schema for updating an existing task."""
+    title: str
+    description: str = ""
